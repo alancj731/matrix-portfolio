@@ -1,8 +1,6 @@
 export const categories = [
   'Cloud',
-  'Data',
-  'AI',
-  'Machine Learning',
+  'AI & Machine Learning',
   'Full Stack',
 ] as const;
 
@@ -25,7 +23,7 @@ export const projects: Project[] = [
     logo: '/logos/ttt.svg',
     link: 'https://tiktoktoe.winnipegdatafan.com/',
     slug: 'tictactoe',
-    category: 'Machine Learning',
+    category: 'AI & Machine Learning',
   },
   {
     title: 'Callperator',
@@ -34,7 +32,7 @@ export const projects: Project[] = [
     logo: '/logos/callperator.svg',
     link: 'https://callperator.netlify.app/',
     slug: 'callperator',
-    category: 'AI',
+    category: 'AI & Machine Learning',
   },
   {
     title: 'AWS Orders Pipeline',
@@ -63,15 +61,6 @@ export const projects: Project[] = [
   //   slug: 'chrome-pw',
   // },
   {
-    title: 'SQL Practice',
-    description:
-      'Practise SQL queries on MySQL, SQL Server and PostgreSQL',
-    logo: '/logos/sql-practice.svg',
-    link: 'https://mysql-sqlserver-postgres.vercel.app/',
-    slug: 'sql-practice',
-    category: 'Data',
-  },
-  {
     title: 'My Youtube',
     description:
       'A tagged YouTube library',
@@ -79,23 +68,5 @@ export const projects: Project[] = [
     link: 'https://youtube.winnipegdatafan.com/',
     slug: 'my-youtube',
     category: 'Full Stack',
-  },
-  {
-    title: 'Halloween Candy',
-    description:
-      'A Power BI report ranking 85 Halloween candies',
-    logo: '/logos/halloween-candy.svg',
-    link: 'https://github.com/alancj731/powerbi-halloween-candi',
-    slug: 'halloween-candy',
-    category: 'Data',
-  },
-  {
-    title: 'CSV Change Easy',
-    description:
-      'A tool to change csv easily by asking',
-    logo: '/logos/csv.png',
-    link: 'https://csv-change-easy.netlify.app/',
-    slug: 'easy-csv',
-    category: 'AI',
   },
 ];
