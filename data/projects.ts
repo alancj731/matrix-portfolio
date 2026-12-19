@@ -12,6 +12,7 @@ export interface Project {
   description: string;
   logo: string;
   link: string;
+  github: string;
   slug: string;
 }
 
@@ -22,6 +23,7 @@ export const projects: Project[] = [
       'A tic-tac-toe game powered by reinforcement learning.',
     logo: '/logos/ttt.svg',
     link: 'https://tiktoktoe.winnipegdatafan.com/',
+    github: 'https://github.com/alancj731/RLTICTACTOE',
     slug: 'tictactoe',
     category: 'AI & Machine Learning',
   },
@@ -31,6 +33,7 @@ export const projects: Project[] = [
       'A personal AI calling assistant',
     logo: '/logos/callperator.svg',
     link: 'https://callperator.netlify.app/',
+    github: 'https://github.com/alancj731/lv-go',
     slug: 'callperator',
     category: 'AI & Machine Learning',
   },
@@ -40,6 +43,7 @@ export const projects: Project[] = [
       'Serverless .NET orders on API Gateway, Lambda, SNS and SQS',
     logo: '/logos/aws-orders.svg',
     link: 'https://aws-services-demo.netlify.app/',
+    github: 'https://github.com/alancj731/aws-apigateway-sns-sqs-lamda',
     slug: 'aws-orders',
     category: 'Cloud',
   },
@@ -49,6 +53,7 @@ export const projects: Project[] = [
       'A daily AWS Lambda ping that stops free Supabase projects from pausing',
     logo: '/logos/supabase-keepalive.svg',
     link: 'https://github.com/alancj731/keep-supabase-alive-aws',
+    github: 'https://github.com/alancj731/keep-supabase-alive-aws',
     slug: 'supabase-keepalive',
     category: 'Cloud',
   },
@@ -66,6 +71,7 @@ export const projects: Project[] = [
       'A tagged YouTube library',
     logo: '/logos/my-youtube.svg',
     link: 'https://youtube.winnipegdatafan.com/',
+    github: 'https://github.com/alancj731/my-youtube',
     slug: 'my-youtube',
     category: 'Full Stack',
   },

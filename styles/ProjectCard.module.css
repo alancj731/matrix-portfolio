@@ -6,7 +6,7 @@
   cursor: pointer;
   overflow: hidden;
   position: relative;
-  height: 250px;
+  min-height: 250px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   transition: all 0.25s ease;
   text-decoration: none;
@@ -38,7 +38,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  height: 100%;
+  flex: 1;
 }
 
 .logoWrapper {
@@ -63,6 +63,33 @@
   font-size: 1.35rem;
   font-weight: 600;
   margin-bottom: 0.75rem;
+  color: var(--accent-color);
+}
+
+.titleLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Stretch the title link so the whole card stays clickable */
+.titleLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.github {
+  position: absolute;
+  top: 1.75rem;
+  right: 1.75rem;
+  z-index: 1;
+  display: inline-flex;
+  font-size: 1.35rem;
+  color: rgba(255, 255, 255, 0.6);
+  transition: color 0.2s ease;
+}
+
+.github:hover {
   color: var(--accent-color);
 }
 

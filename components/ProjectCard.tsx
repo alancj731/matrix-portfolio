@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { VscGithubAlt } from 'react-icons/vsc';
 
 import { Project } from '@/types';
 
@@ -10,12 +11,7 @@ interface ProjectCardProps {
 
 const ProjectCard = ({ project }: ProjectCardProps) => {
   return (
-    <a
-      href={project.link}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={styles.card}
-    >
+    <div className={styles.card}>
       <div className={styles.content}>
         <div className={styles.logoWrapper}>
           <Image
@@ -26,10 +22,29 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
             className={styles.logo}
           />
         </div>
-        <h3 className={styles.title}>{project.title}</h3>
+        <h3 className={styles.title}>
+          <a
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.titleLink}
+          >
+            {project.title}
+          </a>
+        </h3>
         <p className={styles.description}>{project.description}</p>
+        <a
+          href={project.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.github}
+          title="View Repository"
+          aria-label={`${project.title} on GitHub`}
+        >
+          <VscGithubAlt />
+        </a>
       </div>
-    </a>
+    </div>
   );
 };
 
