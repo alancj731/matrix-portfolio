@@ -1,4 +1,5 @@
 export const categories = [
+  'Data Engineering',
   'Cloud',
   'AI & Machine Learning',
   'Full Stack',
@@ -17,6 +18,26 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    title: 'Fabric Bike-Share Analytics',
+    description:
+      'A Microsoft Fabric lakehouse with batch and real-time bike-share data, served in Power BI',
+    logo: '/logos/fabric-bikeshare.svg',
+    link: 'https://github.com/alancj731/microsoft-fabric-bikeshare',
+    github: 'https://github.com/alancj731/microsoft-fabric-bikeshare',
+    slug: 'fabric-bikeshare',
+    category: 'Data Engineering',
+  },
+  {
+    title: 'Northwind Commercial Analytics',
+    description:
+      'A multi-page Power BI report on live public APIs, with advanced DAX and row-level security',
+    logo: '/logos/northwind-powerbi.svg',
+    link: 'https://github.com/alancj731/powerbi-northwind-commercial-analytics',
+    github: 'https://github.com/alancj731/powerbi-northwind-commercial-analytics',
+    slug: 'northwind-powerbi',
+    category: 'Data Engineering',
+  },
   {
     title: 'Reinforcement Learning',
     description:

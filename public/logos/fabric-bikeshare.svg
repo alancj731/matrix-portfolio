@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Fabric Bike-Share Analytics</title>
+  <!-- tile -->
+  <rect width="64" height="64" rx="14" fill="#117865"/>
+  <!-- bicycle -->
+  <g fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="17" cy="41" r="10" stroke="#7fe0c3"/>
+    <circle cx="47" cy="41" r="10" stroke="#7fe0c3"/>
+    <path d="M17 41l8-18h16L31 41H17M25 23l6 18M47 41l-8-25h7M21 17h8M25 23l-1-6" stroke="#fff"/>
+  </g>
+</svg>

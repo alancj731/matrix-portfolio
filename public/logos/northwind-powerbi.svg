@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Northwind Commercial Analytics</title>
+  <!-- tile -->
+  <rect width="64" height="64" rx="14" fill="#f2c811"/>
+  <!-- rising bars -->
+  <rect x="12" y="36" width="11" height="16" rx="3" fill="#252423" opacity="0.55"/>
+  <rect x="26.5" y="25" width="11" height="27" rx="3" fill="#252423" opacity="0.8"/>
+  <rect x="41" y="12" width="11" height="40" rx="3" fill="#252423"/>
+</svg>
