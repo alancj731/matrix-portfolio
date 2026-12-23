@@ -19,6 +19,16 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: 'E-commerce Data Platform',
+    description:
+      'A simulated online store streaming through Kafka into Snowflake, with dbt, Airflow and Grafana',
+    logo: '/logos/snowflake-ecommerce.svg',
+    link: 'https://github.com/alancj731/kafka-snowflake-dbt-workflow',
+    github: 'https://github.com/alancj731/kafka-snowflake-dbt-workflow',
+    slug: 'snowflake-ecommerce',
+    category: 'Data Engineering',
+  },
+  {
     title: 'Fabric Bike-Share Analytics',
     description:
       'A Microsoft Fabric lakehouse with batch and real-time bike-share data, served in Power BI',
