@@ -49,6 +49,16 @@ export const projects: Project[] = [
     category: 'Data Engineering',
   },
   {
+    title: 'ModelT',
+    description:
+      'A small TypeScript coding agent for the terminal that runs on Claude or any OpenAI-compatible model',
+    logo: '/logos/modelt.svg',
+    link: 'https://github.com/alancj731/ModelT',
+    github: 'https://github.com/alancj731/ModelT',
+    slug: 'modelt',
+    category: 'AI & Machine Learning',
+  },
+  {
     title: 'Reinforcement Learning',
     description:
       'A tic-tac-toe game powered by reinforcement learning.',
