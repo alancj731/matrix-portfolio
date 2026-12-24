@@ -1,7 +1,7 @@
 export const categories = [
   'Data Engineering',
-  'Cloud',
   'AI & Machine Learning',
+  'Cloud',
   'Full Stack',
 ] as const;
 
