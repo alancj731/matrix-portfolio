@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="wall" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64"><stop stop-color="#1f9a3c"/><stop offset="1" stop-color="#46e676"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#7dffa8" stop-opacity=".8"/><stop offset="1" stop-color="#7dffa8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#000f00"/>
+  <!-- Every edge sits on a multiple of 4, so lines stay sharp at 16 pixels. -->
+  <g fill="none" stroke="url(#wall)" stroke-width="8">
+    <path d="M36 4H48A12 12 0 0 1 60 16V48A12 12 0 0 1 48 60H16A12 12 0 0 1 4 48V16A12 12 0 0 1 16 4H28"/>
+    <path d="M28 44H24Q20 44 20 40V24Q20 20 24 20H40Q44 20 44 24V40Q44 44 40 44H36"/>
+    <path d="M8 32H16"/>
+  </g>
+  <!-- Code falling in through the gate, brightest at the front. -->
+  <g fill="#8dffb4"><path d="M28 0h8v4h-8z" opacity=".22"/><path d="M28 4h8v4h-8z" opacity=".5"/><path d="M28 8h8v4h-8z"/></g>
+  <rect x="24" y="24" width="16" height="16" fill="url(#glow)"/>
+  <rect x="28" y="28" width="8" height="8" rx="1.5" fill="#f2fff6"/>
+</svg>

@@ -98,22 +98,17 @@ export const projects: Project[] = [
     slug: 'supabase-keepalive',
     category: 'Cloud',
   },
-  // {
-  //   title: 'Chrome Password Manager',
-  //   description:
-  //     'Password Management Extension',
-  //   logo: '/logos/password.svg',
-  //   link: 'https://github.com/alancj731/chrome-pw-extension/blob/dev/README.md',
-  //   slug: 'chrome-pw',
-  // },
   {
     title: 'My Youtube',
     description:
-      'A tagged YouTube library',
+      'A personal YouTube library with sign-in, tagging and search, built with a C# .NET 10 API in Clean Architecture layers, an Angular 22 front end and MySQL',
     logo: '/logos/my-youtube.svg',
-    link: 'https://youtube.winnipegdatafan.com/',
+    link: 'http://youtube.winnipegdatafan.com',
     github: 'https://github.com/alancj731/my-youtube',
     slug: 'my-youtube',
     category: 'Full Stack',
   },
 ];
+
+export const findProject = (slug: string) =>
+  projects.find((project) => project.slug === slug);

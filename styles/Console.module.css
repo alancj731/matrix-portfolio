@@ -1,0 +1,95 @@
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: var(--bar);
+  padding-inline: var(--gutter) 20px;
+  background: var(--void);
+  border-bottom: 1px solid var(--line);
+  font-size: 1rem;
+}
+
+.name {
+  color: var(--bright);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav {
+  display: flex;
+  gap: 24px;
+}
+
+.nav a {
+  padding-block: 8px;
+  color: var(--dim);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.nav a:hover {
+  color: var(--bright);
+}
+
+.nav a[aria-current='page'] {
+  color: var(--phosphor);
+  border-color: var(--phosphor);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
+
+.body {
+  display: flex;
+  align-items: flex-start;
+}
+
+.stage {
+  flex: 1;
+  min-width: 0;
+  outline: none;
+}
+
+.page {
+  position: relative;
+}
+
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 40;
+  padding: 8px 14px;
+  background: var(--phosphor);
+  color: var(--void);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+  color: var(--void);
+}
+
+@media (max-width: 820px) {
+  .bar {
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 2px 16px;
+    padding-inline: 20px;
+  }
+
+  .nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.95rem;
+  }
+}

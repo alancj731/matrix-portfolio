@@ -1,5 +1,17 @@
-@import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400&display=swap');
+:root {
+  --void: #000f00;
+  --panel: #031703;
+  --raise: #082508;
+  --line: #174017;
+  --text: #b4d3b4;
+  --bright: #dcf2dc;
+  --dim: #7a9f7a;
+  --phosphor: #25b043;
+  --red: #ff4438;
+  --bar: 56px;
+  --dock: 380px;
+  --gutter: clamp(20px, 4vw, 56px);
+}
 
 *,
 *::before,
@@ -9,6 +21,111 @@
   box-sizing: border-box;
 }
 
+html {
+  background: var(--void);
+  color: var(--text);
+  color-scheme: dark;
+  scrollbar-color: var(--line) var(--void);
+  -webkit-text-size-adjust: 100%;
+  /* The terminal font is drawn small, so everything sized in rem scales up. */
+  font-size: 131%;
+}
+
+body {
+  font-family: var(--font);
+  /* It has one weight. Faked bold smears the pixels. */
+  font-synthesis: none;
+  /* Keeps every letter in its own cell, as on a terminal. */
+  font-variant-ligatures: none;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--bright);
+  font-weight: 400;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+}
+
+h2 {
+  font-size: 1.35rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
 a {
-  text-decoration: none;
+  color: var(--phosphor);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  color: var(--bright);
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+}
+
+/*
+ * White rabbit pointer. The clicking point is its nose. Text boxes keep the
+ * normal text cursor, and the first line of each pair is for older browsers.
+ */
+html {
+  cursor: url('/cursors/rabbit.png') 2 17, auto;
+  cursor: image-set(url('/cursors/rabbit.png') 1x, url('/cursors/rabbit-2x.png') 2x) 2 17, auto;
+}
+
+/* It leaps over anything that can be clicked. */
+a,
+button {
+  cursor: url('/cursors/rabbit-leap.png') 2 17, pointer;
+  cursor: image-set(url('/cursors/rabbit-leap.png') 1x, url('/cursors/rabbit-leap-2x.png') 2x) 2 17, pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+:focus-visible {
+  outline: 2px solid var(--phosphor);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--phosphor);
+  color: var(--void);
+}
+
+html[data-pill='red'] {
+  scroll-behavior: smooth;
+}
+
+@media (max-width: 820px) {
+  :root {
+    --bar: 92px;
+  }
 }

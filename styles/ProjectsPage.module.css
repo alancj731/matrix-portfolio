@@ -1,62 +1,37 @@
-.layout {
-  max-width: 1200px;
-  width: 100%;
-  margin: 0 auto;
-  height: 100%;
+.header {
+  padding: var(--gutter) var(--gutter) 0;
 }
 
-.container {
-  margin: 1.5rem 0;
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(max(300px, calc((100% - 1.5rem) / 2)), 1fr)
-  );
-  gap: 1.5rem;
+.header p {
+  margin-top: 12px;
 }
 
 .category {
-  margin-bottom: 2.5rem;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 32px;
+  max-width: 1080px;
+  padding: calc(var(--gutter) * 1.1) var(--gutter) 0;
 }
 
-.categoryTitle {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--accent-color);
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+.category:last-child {
+  padding-bottom: calc(var(--gutter) * 1.8);
 }
 
-.pageTitle {
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--accent-color);
-  margin-bottom: 1rem;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
+.category h2 {
+  position: sticky;
+  top: calc(var(--bar) + 24px);
+  align-self: start;
+  padding-top: 24px;
 }
 
-.pageSubtitle {
-  font-size: 1rem;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.7);
-  margin-bottom: 3rem;
-  max-width: 600px;
-  line-height: 1.6;
-}
-
-@media screen and (max-width: 768px) {
-  .container {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
+@media (max-width: 960px) {
+  .category {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
   }
 
-  .pageTitle {
-    font-size: 1.75rem;
-  }
-
-  .pageSubtitle {
-    font-size: 1rem;
-    margin-bottom: 2rem;
+  .category h2 {
+    position: static;
   }
 }
