@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import OpenAI from 'openai';
 
+import { visitorOf } from '@/lib/limiter';
 import {
   ChatTurn,
   MAX_MESSAGE_LENGTH,
@@ -36,12 +37,6 @@ function parseTurns(body: unknown): ChatTurn[] | null {
     role,
     content: content.slice(0, 4000),
   }));
-}
-
-function visitorOf(req: NextApiRequest): string {
-  const forwarded = req.headers['x-forwarded-for'];
-  const first = Array.isArray(forwarded) ? forwarded[0] : forwarded;
-  return first?.split(',')[0].trim() || req.socket.remoteAddress || 'unknown';
 }
 
 export default async function handler(
