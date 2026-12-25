@@ -1,42 +1,43 @@
-## Features Roadmap
+# Jian Chen's portfolio
 
-- [ ] Themes and customizations
-  - [x] GitHub Dark (default)
-  - [ ] One Dark Pro
-  - [x] Dracula
-  - [x] Ayu
-  - [x] Nord
-- [ ] Interactive custom terminal
+A Matrix-inspired portfolio with an AI agent, the Operator, that answers questions about Jian's work, moves visitors around the site and drafts messages. Live at [me.winnipegdatafan.com](https://me.winnipegdatafan.com).
 
-For other features and themes suggestions, please open an issue.
+Built with Next.js (pages router), React and TypeScript. See [GLOSSARY.md](GLOSSARY.md) for the names used in the code.
 
-## Environment Variables
-
-For fetching your articles from dev.to, create an `.env.local` file inside the project directory. Check the `.env.local.example` file for more information.
-
-## Running Development Server
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The site works without any keys; the Operator just shows as offline. To turn it on, create `.env.local`:
 
-All VSCode related components can be found in the `components` folder. To change the content of the portfolio, check out the `pages` folder. To add or remove pages, modify `components/Sidebar.jsx` and `components/Tabsbar.jsx`.
+```bash
+NVIDIA_API_KEY=your-key   # from https://build.nvidia.com
+```
 
-## Next.js Resources
+`.env` is committed to this public repository, so never put a key there.
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | Purpose |
+| --- | --- |
+| `NVIDIA_API_KEY` | Turns the Operator on |
+| `OPERATOR_MODEL` | Optional. Defaults to `nvidia/nemotron-3.5-lightning-30b-a3b` |
+| `OPERATOR_BASE_URL` | Optional. Any OpenAI-compatible API; its key still goes in `NVIDIA_API_KEY` |
+| `GITHUB_TOKEN` | Optional. Raises the GitHub API limit when the GitHub page is built |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Change the content
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/)
+- `data/profile.ts`: work history, skills, education and contact details. The About page and the Operator both read it.
+- `data/projects.ts`: the project list. The Operator reads each project's README from GitHub, so keep those current.
+- `lib/operator/prompt.ts`: how the Operator behaves. It includes rules about job titles and dates that need updating when the work history changes.
 
-## Deploy on Vercel
+## How the Operator works
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`pages/api/operator.ts` runs a tool-calling loop and streams events to the browser. The model can open a source, open a page, or show a draft message. There is no vector database: the sources are short enough to read whole.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+The per-visitor question limit is kept in each server instance's memory, so it slows down one noisy visitor but is not a hard cap.
+
+## Credits
+
+Started from [itsnitinr/vscode-portfolio](https://github.com/itsnitinr/vscode-portfolio). The layout has since been replaced.

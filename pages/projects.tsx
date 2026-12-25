@@ -1,38 +1,48 @@
-import ProjectCard from '@/components/ProjectCard';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/router';
+
+import Decode from '@/components/Decode';
+import ProjectRow from '@/components/ProjectRow';
 import { categories, projects } from '@/data/projects';
 
 import styles from '@/styles/ProjectsPage.module.css';
 
 const ProjectsPage = () => {
-  return (
-    <div className={styles.layout}>
-      <h1 className={styles.pageTitle}>Personal Projects</h1>
-      <p className={styles.pageSubtitle}>
-      A selection of my recent personal projects.
-      </p>
+  const { asPath } = useRouter();
+  const [located, setLocated] = useState('');
 
-      {categories.map((category) => {
-        const items = projects.filter((p) => p.category === category);
-        if (items.length === 0) return null;
-        return (
-          <section key={category} className={styles.category}>
-            <h2 className={styles.categoryTitle}>{category}</h2>
-            <div className={styles.container}>
-              {items.map((project) => (
-                <ProjectCard key={project.slug} project={project} />
+  useEffect(() => {
+    setLocated(asPath.split('#')[1] ?? '');
+  }, [asPath]);
+
+  return (
+    <>
+      <header className={styles.header}>
+        <Decode text="Projects" />
+        <p>Personal projects, with the source for each one on GitHub.</p>
+      </header>
+      {categories.map((category) => (
+        <section key={category} className={styles.category}>
+          <h2>{category}</h2>
+          <div>
+            {projects
+              .filter((project) => project.category === category)
+              .map((project) => (
+                <ProjectRow
+                  key={project.slug}
+                  project={project}
+                  located={project.slug === located}
+                />
               ))}
-            </div>
-          </section>
-        );
-      })}
-    </div>
+          </div>
+        </section>
+      ))}
+    </>
   );
 };
 
 export async function getStaticProps() {
-  return {
-    props: { title: 'Projects' },
-  };
+  return { props: { title: 'Projects' } };
 }
 
 export default ProjectsPage;

@@ -1,83 +1,98 @@
 import Image from 'next/image';
 import GitHubCalendar from 'react-github-calendar';
-import { VscRepo, VscPerson } from 'react-icons/vsc';
 
-import RepoCard from '@/components/RepoCard';
-import { Repo, User } from '@/types';
+import Decode from '@/components/Decode';
 
 import styles from '@/styles/GithubPage.module.css';
+
+interface Repo {
+  id: number;
+  name: string;
+  description: string | null;
+  language: string | null;
+  stargazers_count: number;
+  html_url: string;
+}
+
+interface User {
+  login: string;
+  avatar_url: string;
+  public_repos: number;
+}
 
 interface GithubPageProps {
   repos: Repo[];
   user: User;
 }
 
-const GithubPage = ({ repos, user }: GithubPageProps) => {
-  return (
-    <div className={styles.layout}>
-      <div className={styles.pageHeading}>
-        <h1 className={styles.pageTitle}>GitHub</h1>
-        <p className={styles.pageSubtitle}>
-          Browse through my GitHub <span className="text-green-600">public</span> repositories and see what I&apos;ve been
-          working on.
+const greens = ['#082508', '#0d4517', '#146626', '#1c8a34', '#25b043'];
+
+const GithubPage = ({ repos, user }: GithubPageProps) => (
+  <>
+    <header className={styles.header}>
+      <Image src={user.avatar_url} alt="" width={72} height={72} priority />
+      <div>
+        <Decode text="GitHub" />
+        <p>
+          <a
+            href={`https://github.com/${user.login}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {user.login}
+          </a>
+          {user.public_repos > 0 && `, ${user.public_repos} public repositories`}
         </p>
       </div>
+    </header>
 
-      <div className={styles.githubPage}>
-        <div className={styles.profileSection}>
-          <div className={styles.profileInfo}>
-            <Image
-              src={user.avatar_url}
-              className={styles.avatar}
-              alt={user.login}
-              width={100}
-              height={100}
-              priority
-            />
-            <div className={styles.userInfo}>
-              <h2 className={styles.username}>{user.login}</h2>
-              <div className={styles.stats}>
-                <div className={styles.statItem}>
-                  <VscRepo className={styles.statIcon} />
-                  <span>{user.public_repos} repositories</span>
-                </div>
-                <div className={styles.statItem}>
-                  <VscPerson className={styles.statIcon} />
-                  <span>{user.followers} followers</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className={styles.sectionHeader}>
-          <h3 className={styles.sectionTitle}>Popular Repositories</h3>
-        </div>
-        <div className={styles.reposContainer}>
-          {repos.map((repo) => (
-            <RepoCard key={repo.id} repo={repo} />
-          ))}
-        </div>
-        <div className={styles.contributions}>
-          <GitHubCalendar
-            username={process.env.NEXT_PUBLIC_GITHUB_USERNAME!}
-            hideColorLegend
-            hideMonthLabels
-            colorScheme="dark"
-            year={new Date().getFullYear()}
-            theme={{
-              dark: ['#161B22', '#0e4429', '#006d32', '#26a641', '#39d353'],
-              light: ['#161B22', '#0e4429', '#006d32', '#26a641', '#39d353'],
-            }}
-            style={{
-              width: '100%',
-            }}
-          />
-        </div>
+    <section className={styles.section}>
+      <h2>This year</h2>
+      <div className={styles.calendar}>
+        <GitHubCalendar
+          username={user.login}
+          hideColorLegend
+          colorScheme="dark"
+          fontSize={19}
+          year={new Date().getFullYear()}
+          theme={{ dark: greens, light: greens }}
+        />
       </div>
-    </div>
-  );
-};
+    </section>
+
+    <section className={styles.section}>
+      <h2>Recently updated</h2>
+      {repos.length === 0 ? (
+        <p>
+          The repository list didn’t load. You can see it on{' '}
+          <a href={`https://github.com/${user.login}`}>GitHub</a>.
+        </p>
+      ) : (
+        <ul className={styles.repos}>
+          {repos.map((repo) => (
+            <li key={repo.id}>
+              <h3>
+                <a href={repo.html_url} target="_blank" rel="noopener noreferrer">
+                  {repo.name}
+                </a>
+              </h3>
+              {repo.description && <p>{repo.description}</p>}
+              <p className={styles.meta}>
+                {[
+                  repo.language,
+                  repo.stargazers_count > 0 &&
+                    `${repo.stargazers_count} ${repo.stargazers_count === 1 ? 'star' : 'stars'}`,
+                ]
+                  .filter(Boolean)
+                  .join(', ')}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  </>
+);
 
 async function fetchGithub<T>(path: string): Promise<T | null> {
   const headers: Record<string, string> = {
@@ -112,12 +127,20 @@ export async function getStaticProps() {
   return {
     props: {
       title: 'GitHub',
-      repos: Array.isArray(repos) ? repos : [],
-      user: user ?? {
-        login: username,
-        avatar_url: `https://avatars.githubusercontent.com/${username}`,
-        public_repos: 0,
-        followers: 0,
+      repos: (Array.isArray(repos) ? repos : []).map((repo) => ({
+        id: repo.id,
+        name: repo.name,
+        description: repo.description,
+        language: repo.language,
+        stargazers_count: repo.stargazers_count,
+        html_url: repo.html_url,
+      })),
+      user: {
+        login: user?.login ?? username,
+        avatar_url:
+          user?.avatar_url ??
+          `https://avatars.githubusercontent.com/${username}`,
+        public_repos: user?.public_repos ?? 0,
       },
     },
   };

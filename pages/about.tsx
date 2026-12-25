@@ -1,67 +1,81 @@
-import styles from "@/styles/AboutPage.module.css";
+import Decode from '@/components/Decode';
+import { profile } from '@/data/profile';
 
-const AboutPage = () => {
-  return (
-    <div className={styles.container}>
-      <div className={styles.content}>
-        <h1 className={styles.title}>Jian Chen</h1>
-        <div className={styles.green}>
-          <div className={styles.subtitle}>Software Engineer</div>
-        </div>
+import styles from '@/styles/AboutPage.module.css';
 
-        <div className={styles.aboutContent}>
-          <section className={styles.section}>
-            <p className={styles.paragraph}>
-              Hey! I&apos;m a software engineer based in Winnipeg, Canada. I
-              primarily work with JavaScript / TypeScript and Python for both
-              frontend and backend development. I&apos;m particularly interested in
-              integrating applications with AI and DATA analysis tools,
-              exploring ways to get meaningful insights to improve business
-              decisions.
-            </p>
-          </section>
+const AboutPage = () => (
+  <>
+    <header className={styles.header}>
+      <Decode text={profile.name} />
+      <p className={styles.headline}>{profile.headline}</p>
+      {profile.summary.map((paragraph) => (
+        <p key={paragraph}>{paragraph}</p>
+      ))}
+    </header>
 
-          <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>Experience</h2>
-            <p className={styles.paragraph}>
-              Currently at {" "}
-              <a
-                href="https://www.outreachgenius.ai/"
-                target="_blank"
-                rel="noopener"
-              >
-                <span className={`${styles.blue} font-bold underline`}>OutreachGenius</span>
-              </a>
-              {" "} as a Software Engineer, working with a lean team of 4 engineers to build a cutting-edge voice AI agent platform designed to empower small and medium business owners.
-            </p>
-            <p className={styles.paragraph}>
-              Before that, I worked at another startup {" "}
-              <a
-                href="https://www.origatou.com/"
-                target="_blank"
-                rel="noopener"
-              >
-                <span className={`${styles.blue} font-bold underline`}>Origatou</span>
-              </a>, where I upgraded the backend system to support flexible and complex queries, and built a low-code platform to streamline the creation of marketing campaign pages.
-            </p>
-          </section>
+    <section className={styles.section}>
+      <h2>Experience</h2>
+      <ol className={styles.roles}>
+        {profile.experience.map((role) => (
+          <li key={role.period}>
+            <p className={styles.period}>{role.period}</p>
+            <div>
+              <h3>{role.title}</h3>
+              <p className={styles.company}>
+                {role.url ? (
+                  <a href={role.url} target="_blank" rel="noopener noreferrer">
+                    {role.company}
+                  </a>
+                ) : (
+                  role.company
+                )}
+                {role.place && `, ${role.place}`}
+              </p>
+              {role.details.map((detail) => (
+                <p key={detail}>{detail}</p>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
 
-          <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>Beyond Code</h2>
-            <p className={styles.paragraph}>
-              Aside from programming, I like to research and invest in the stock market.
-            </p>
-          </section>
-        </div>
-      </div>
-    </div>
-  );
-};
+    <section className={styles.section}>
+      <h2>Skills</h2>
+      <dl className={styles.skills}>
+        {profile.skills.map((skill) => (
+          <div key={skill.area}>
+            <dt>{skill.area}</dt>
+            <dd>{skill.items}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section className={styles.section}>
+      <h2>Education</h2>
+      <ol className={styles.roles}>
+        {profile.education.map((item) => (
+          <li key={item.title}>
+            <p className={styles.period}>{item.year}</p>
+            <div>
+              <h3>{item.title}</h3>
+              <p className={styles.company}>{item.school}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section className={styles.section}>
+      <h2>Beyond work</h2>
+      <p>{profile.beyondWork}</p>
+    </section>
+  </>
+);
 
 export async function getStaticProps() {
-  return {
-    props: { title: "About" },
-  };
+  return { props: { title: 'About' } };
 }
 
 export default AboutPage;
