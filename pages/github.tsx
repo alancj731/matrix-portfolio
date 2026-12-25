@@ -1,3 +1,4 @@
+import type { GetStaticPropsContext } from 'next';
 import Image from 'next/image';
 import GitHubCalendar from 'react-github-calendar';
 
@@ -12,6 +13,7 @@ interface Repo {
   language: string | null;
   stargazers_count: number;
   html_url: string;
+  private: boolean;
 }
 
 interface User {
@@ -21,7 +23,7 @@ interface User {
 }
 
 interface GithubPageProps {
-  repos: Repo[];
+  repos: Omit<Repo, 'private'>[];
   user: User;
 }
 
@@ -116,7 +118,12 @@ async function fetchGithub<T>(path: string): Promise<T | null> {
   }
 }
 
-export async function getStaticProps() {
+/** Rebuilt while live, so a repo that turns private drops off the page. */
+const REFRESH_SECONDS = 10 * 60;
+
+export async function getStaticProps({
+  revalidateReason,
+}: GetStaticPropsContext) {
   const username = process.env.NEXT_PUBLIC_GITHUB_USERNAME ?? '';
 
   const [user, repos] = await Promise.all([
@@ -124,10 +131,18 @@ export async function getStaticProps() {
     fetchGithub<Repo[]>(`/users/${username}/repos?sort=pushed&per_page=6`),
   ]);
 
+  // An error here keeps the last good page and tries again later.
+  if (revalidateReason === 'stale' && !(user && Array.isArray(repos))) {
+    throw new Error('GitHub is unavailable, keeping the last page');
+  }
+
   return {
+    revalidate: REFRESH_SECONDS,
     props: {
       title: 'GitHub',
-      repos: (Array.isArray(repos) ? repos : []).map((repo) => ({
+      repos: (Array.isArray(repos) ? repos : [])
+        .filter((repo) => !repo.private)
+        .map((repo) => ({
         id: repo.id,
         name: repo.name,
         description: repo.description,
