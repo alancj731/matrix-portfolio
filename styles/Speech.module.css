@@ -1,7 +1,7 @@
 .speech {
   font-size: clamp(1.1rem, 1.9vw, 1.4rem);
   line-height: 1.3;
-  color: #fff;
+  color: var(--phosphor);
   text-shadow:
     0 0 14px rgb(37 176 67 / 0.45),
     0 0 4px var(--void);
@@ -22,7 +22,7 @@
   height: 0.8em;
   margin-right: -0.42em;
   vertical-align: -0.08em;
-  background: var(--phosphor);
+  background: #fff;
   animation: blink 1.1s steps(2) infinite;
 }
 
@@ -32,8 +32,67 @@
   }
 }
 
+/* Every letter of the line has landed. */
+.ready,
+.lighting {
+  color: #fff;
+}
+
+/* A wave of light runs along the line and leaves it white. */
+.lighting .word > span:not(.cursor) {
+  display: inline-block;
+  animation: light 0.6s ease-out calc(var(--at) * 8ms) backwards;
+}
+
+@keyframes light {
+  from {
+    color: var(--phosphor);
+  }
+
+  35% {
+    color: #fff;
+    transform: translateY(-0.18em) scale(1.12);
+    text-shadow:
+      0 0 6px #fff,
+      0 0 16px #7dffa8,
+      0 0 34px var(--phosphor);
+  }
+}
+
 .unseen {
   visibility: hidden;
+}
+
+/* Letters are separate boxes, so this keeps each word on one line. */
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* A letter on its way down: green with a trail, like the rain around it. */
+.falling {
+  display: inline-block;
+  animation: drop 0.65s cubic-bezier(0.4, 0.1, 0.7, 1) both;
+}
+
+/* The end has no color or trail of its own, so a letter lands as part of its line. */
+@keyframes drop {
+  from {
+    transform: translateY(calc(-1 * var(--fall, 60vh)));
+  }
+
+  from,
+  75% {
+    color: var(--phosphor);
+    text-shadow:
+      0 -0.9em 0 rgb(37 176 67 / 0.55),
+      0 -1.8em 0 rgb(37 176 67 / 0.3),
+      0 -2.7em 0 rgb(37 176 67 / 0.12);
+  }
+
+  to {
+    transform: none;
+  }
 }
 
 .srOnly {
