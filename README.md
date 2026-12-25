@@ -11,19 +11,25 @@ npm install
 npm run dev
 ```
 
-The site works without any keys; the Operator just shows as offline. To turn it on, create `.env.local`:
+The site works without any keys: the Operator shows as offline, and the contact form asks visitors to email instead. To turn both on, create `.env.local`:
 
 ```bash
 NVIDIA_API_KEY=your-key   # from https://build.nvidia.com
+RESEND_API_KEY=your-key   # from https://resend.com
+NEXT_PUBLIC_GITHUB_USERNAME=your-username
 ```
 
-`.env` is committed to this public repository, so never put a key there.
+Git ignores `.env` and `.env.local`, so set the same variables with your hosting provider.
 
 | Variable | Purpose |
 | --- | --- |
 | `NVIDIA_API_KEY` | Turns the Operator on |
 | `OPERATOR_MODEL` | Optional. Defaults to `nvidia/nemotron-3.5-lightning-30b-a3b` |
 | `OPERATOR_BASE_URL` | Optional. Any OpenAI-compatible API; its key still goes in `NVIDIA_API_KEY` |
+| `RESEND_API_KEY` | Lets the contact form send messages |
+| `CONTACT_TO_EMAIL` | Optional. Where messages go. Defaults to the email in `data/profile.ts` |
+| `CONTACT_FROM_EMAIL` | Optional. Defaults to `onboarding@resend.dev`, which can only send to the email address on the Resend account |
+| `NEXT_PUBLIC_GITHUB_USERNAME` | The account shown on the GitHub page |
 | `GITHUB_TOKEN` | Optional. Raises the GitHub API limit when the GitHub page is built |
 
 ## Change the content
