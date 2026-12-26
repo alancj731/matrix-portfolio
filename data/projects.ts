@@ -59,6 +59,16 @@ export const projects: Project[] = [
     category: 'AI & Machine Learning',
   },
   {
+    title: 'LangGraph Multi-Agent Team',
+    description:
+      'An orchestrator that hands work to search, memory, file and shell agents, with human approval and sandboxed commands',
+    logo: '/logos/multi-agents.svg',
+    link: 'https://github.com/alancj731/multiagents-with-langgragh',
+    github: 'https://github.com/alancj731/multiagents-with-langgragh',
+    slug: 'multi-agents',
+    category: 'AI & Machine Learning',
+  },
+  {
     title: 'Reinforcement Learning',
     description:
       'A tic-tac-toe game powered by reinforcement learning.',
